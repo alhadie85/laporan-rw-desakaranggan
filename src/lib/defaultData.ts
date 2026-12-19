@@ -15,11 +15,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   heroSubtitle:
     'Portal resmi transparansi kelengkapan 9 berkas tim panitia pemilihan (Demokrasi & Aklamasi) serta penetapan Ketua RW dan RT terpilih di wilayah Dusun 1, Dusun 2, dan Dusun 3 (RW 001–RW 013).',
   electionPeriod: 'Periode 2026–2031',
-  importantNoticeTitle: 'Pengumuman Resmi Penyerahan Berkas Tim Panitia Pemilihan RW',
+  importantNoticeTitle: 'Seluruh 13 RW Telah Menyelesaikan Pemberkasan Lengkap (9/9)',
   importantNoticeBody:
-    'Seluruh Tim Panitia Pemilihan Ketua RW dari RW 001 hingga RW 013 di wilayah Kedusunan 1, Kedusunan 2, dan Kedusunan 3 dimohon menyerahkan kelengkapan 9 berkas administrasi hasil pemilihan (baik Demokrasi maupun Aklamasi) kepada Seksi Verifikasi Berkas (Kasi Pemerintahan) di Kantor Pemerintah Desa Karanggan.',
+    'Seluruh Tim Panitia Pemilihan Ketua RW dari RW 001 hingga RW 013 di wilayah Kedusunan 1, Kedusunan 2, dan Kedusunan 3 telah menyelesaikan seluruh kelengkapan 9 berkas administrasi pemilihan dengan status Lengkap dan terverifikasi oleh Pemerintah Desa Karanggan.',
   tickerText:
-    'Pengumuman Resmi Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor: Pemilihan Ketua RW Periode 2026–2031 dilaksanakan serentak di 13 RW (Kadus 1, 2, dan 3). Seluruh Panitia RW wajib melengkapi 9 berkas administrasi ke Sekretariat Desa pada jam pelayanan Senin–Jumat, 08.00–16.00 WIB.',
+    'Informasi Resmi Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor: Seluruh 13 RW (RW 001–RW 013 di Kadus 1, Kadus 2, dan Kadus 3) telah menyelesaikan seluruh pemberkasan (9/9 Lengkap) Pemilihan Ketua RW Periode 2026–2031.',
   kadesName: 'ASDI, S.E.',
   kadesTitle: 'Kepala Desa Karanggan',
   kadesMessage:
@@ -164,17 +164,17 @@ export const PANDUAN_PERSYARATAN = [
   },
 ];
 
-function createEmptyChecklist() {
+export function createCompletedChecklist() {
   return {
-    ktpKk: false,
-    ijazahTerakhir: false,
-    pasFoto: false,
-    suratPernyataan: false,
-    skPanitia: false,
-    daftarPemilihTetap: false,
-    beritaAcara: false,
-    daftarHadir: false,
-    hasilPerhitungan: false,
+    ktpKk: true,
+    ijazahTerakhir: true,
+    pasFoto: true,
+    suratPernyataan: true,
+    skPanitia: true,
+    daftarPemilihTetap: true,
+    beritaAcara: true,
+    daftarHadir: true,
+    hasilPerhitungan: true,
   };
 }
 
@@ -184,16 +184,16 @@ export const DEFAULT_RW_PUBLIC_RECORDS: RwPublicRecord[] = DUSUN_GROUPS.flatMap(
     rwNumber: num,
     rwLabel: `RW ${num}`,
     dusun: group.dusun,
-    selectionMethod: 'Belum Ditentukan',
+    selectionMethod: 'Demokrasi',
     committeeChair: '',
     submissionDate: '',
     electionDate: '',
-    checklist: createEmptyChecklist(),
-    berkasStatus: 'Belum Proses',
-    berkasNotes: '',
+    checklist: createCompletedChecklist(),
+    berkasStatus: 'Lengkap',
+    berkasNotes: 'Seluruh 9 berkas administrasi telah selesai dan lengkap.',
     electedName: '',
     electedRtName: '',
-    electedTermStatus: 'Menunggu Penetapan',
+    electedTermStatus: 'Terpilih',
     maskedNik: '',
     publicAddressArea: `${group.dusun}, Desa Karanggan`,
   })),

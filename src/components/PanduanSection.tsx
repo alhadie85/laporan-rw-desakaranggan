@@ -103,14 +103,24 @@ export function PanduanSection({ settings, rwRecords, isAdmin }: PanduanSectionP
               terima dari panitia pemilihan tingkat RT/RW ke Sekretariat Desa Karanggan.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => downloadStandaloneIndexHtml(settings, rwRecords, isAdmin)}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-stone-900 text-white rounded-md hover:bg-stone-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer no-print"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Unduh Rekap (index.html)</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 no-print">
+            <a
+              href="/karanggan-index.html"
+              download="index.html"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-[#1E3A8A] text-white rounded-md hover:bg-[#172E6E] transition-colors whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Unduh Format index.html</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => downloadStandaloneIndexHtml(settings, rwRecords, isAdmin)}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-stone-900 text-white rounded-md hover:bg-stone-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Unduh Rekap Data</span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

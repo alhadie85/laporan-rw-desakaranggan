@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemilihan Ketua RW Desa Karanggan 2026–2031 | Kec. Gunung Putri, Kab. Bogor</title>
+  <link rel="icon" type="image/png" href="/assets/aistudio/logo_85913436.png" />
+  <style>
+    :root {
+      --bg: #fbf9f5;
+      --surface: #ffffff;
+      --surface-warm: #f3efe7;
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --accent: #1e3a8a;
+      --accent-dark: #172e6e;
+      --amber: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --ok-line: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-line: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, .serif {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      margin: 0;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand img { width: 40px; height: 44px; object-fit: contain; flex-shrink: 0; }
+    .brand-title { font-family: Georgia, serif; font-size: 11px; font-weight: 700; line-height: 1.25; }
+    .brand-sub { font-size: 11px; color: var(--muted); line-height: 1.25; }
+    .utilities { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .clock {
+      font-size: 12px;
+      color: var(--muted);
+      padding-right: 10px;
+      border-right: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { background: #f5f5f4; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-ok { background: #065f46; border-color: #065f46; color: #fff; }
+
+    .nav-bar {
+      background: var(--bg);
+      border-top: 1px solid #f5f5f4;
+    }
+    .nav-inner {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 9px 0;
+    }
+    .nav-inner a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #44403c;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-inner a:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Running Ticker */
+    .ticker {
+      display: flex;
+      align-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .ticker-label {
+      background: var(--amber);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 12px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .ticker-window { flex: 1; overflow: hidden; padding: 6px 0; }
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 36s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker-track span { padding-right: 64px; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section-kicker { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .section-title { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+    .section-desc { font-size: 14px; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .kades-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .kades-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .kades-cap {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .kpi-item { padding: 18px; border-right: 1px solid var(--line); }
+    .kpi-item:last-child { border-right: 0; }
+    .kpi-val { font-family: Georgia, serif; font-size: 24px; font-weight: 700; margin: 4px 0; }
+    .progress { height: 10px; background: #e7e5e4; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; background: var(--accent); transition: width 0.3s; }
+
+    .notice {
+      margin-top: 20px;
+      background: var(--surface-warm);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .list-row:last-child { border-bottom: 0; }
+
+    /* Filters & Table */
+    .filters {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    th { background: var(--bg); color: var(--muted); font-size: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+    .badge-info { background: #eff6ff; color: var(--accent); border-color: #bfdbfe; }
+    .badge-muted { background: #f5f5f4; color: #57534e; border-color: #e7e5e4; }
+
+    .mobile-cards { display: none; gap: 12px; flex-direction: column; }
+
+    /* Footer */
+    footer {
+      background: #1c1917;
+      color: #e7e5e4;
+      padding: 40px 0 24px;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #44403c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #a8a29e;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 10, 9, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-sm { max-width: 420px; }
+    .modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-body { padding: 20px; display: grid; gap: 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .check-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      border: 1px solid var(--line);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .check-item input { width: auto; margin-top: 2px; }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #44403c; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .kpi-grid, .grid-2, .grid-3, .footer-grid, .filters, .form-grid, .check-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .kpi-item:last-child { border-bottom: 0; }
+      .clock { display: none; }
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      section { padding: 20px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-top">
+      <a href="#beranda" class="brand">
+        <img src="/assets/aistudio/logo_85913436.png" alt="Logo Pemerintah Desa Karanggan" />
+        <div>
+          <div class="brand-title">Pemerintah Desa Karanggan</div>
+          <div class="brand-sub">Kecamatan Gunung Putri, Kabupaten Bogor</div>
+        </div>
+      </a>
+      <div class="utilities no-print">
+        <div id="wibClock" class="clock mono">--:--:-- WIB</div>
+        <button type="button" class="btn" onclick="window.print()">Cetak Laporan</button>
+        <button type="button" id="adminBtn" class="btn btn-dark" onclick="openLoginOrPanel()">Login Admin</button>
+      </div>
+    </div>
+    <nav class="nav-bar no-print" aria-label="Navigasi Utama">
+      <div class="container nav-inner">
+        <a href="#beranda">Beranda</a>
+        <a href="#profil-panitia">Profil Panitia</a>
+        <a href="#jadwal-tahapan">Jadwal &amp; Tahapan</a>
+        <a href="#data-rw">Data RW &amp; Kandidat</a>
+        <a href="#rekapitulasi-berkas">Rekapitulasi Berkas</a>
+        <a href="#panduan">Panduan</a>
+        <a href="#kontak">Kontak/Pengaduan</a>
+      </div>
+    </nav>
+    <div class="ticker">
+      <div class="ticker-label">Info Resmi</div>
+      <div class="ticker-window">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. BERANDA / HERO -->
+    <section id="beranda">
+      <div class="container">
+        <div class="hero-grid">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <div class="section-kicker mono">Pemerintah Desa Karanggan · Kecamatan Gunung Putri, Kabupaten Bogor</div>
+              <h1 id="heroTitle" style="font-size:38px;line-height:1.15;margin-bottom:12px;"></h1>
+              <p id="heroSubtitle" style="font-size:15px;color:#57534e;margin:0;"></p>
+            </div>
+            <div class="card">
+              <div style="font-size:12px;color:#92400e;" class="mono">Sambutan Resmi Kepala Desa Karanggan</div>
+              <h3 id="kadesNameText" style="font-size:18px;margin:4px 0 8px;"></h3>
+              <p id="kadesMessageText" style="font-size:14px;color:#44403c;margin:0;"></p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;" class="no-print">
+              <a href="#data-rw" class="btn btn-primary">Lihat Data RW &amp; Kandidat</a>
+              <a href="#panduan" class="btn">Panduan Persyaratan Berkas</a>
+              <button type="button" id="editSiteBtn" class="btn hidden" onclick="openSiteModal()">Ubah Teks &amp; Foto Kades</button>
+            </div>
+          </div>
+          <figure class="kades-card" style="margin:0;">
+            <img id="kadesPhotoImg" src="/src/assets/images/kepala_desa_karanggan_asdi.jpg" alt="Kepala Desa Karanggan ASDI S.E." />
+            <figcaption class="kades-cap">
+              <div>
+                <div class="serif" style="font-weight:700;font-size:14px;" id="kadesCapName">ASDI, S.E.</div>
+                <div style="font-size:12px;color:#57534e;">Kepala Desa Karanggan</div>
+              </div>
+              <span class="mono" style="font-size:11px;color:#57534e;">2026–2031</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div style="font-size:12px;color:#57534e;">Total RW Terdata</div>
+            <div class="kpi-val mono" id="kpiTotal">13 RW</div>
+            <div style="font-size:12px;color:#57534e;">Kadus 1, Kadus 2, Kadus 3</div>
+          </div>
+          <div class="kpi-item">
+            <div style="font-size:12px;color:#57534e;">Jumlah Berkas Lengkap</div>
+            <div class="kpi-val mono" style="color:#065f46;" id="kpiLengkap">13 RW</div>
+            <div style="font-size:12px;color:#57534e;">Seluruh 9 dokumen terverifikasi</div>
+          </div>
+          <div class="kpi-item">
+            <div style="font-size:12px;color:#57534e;">Belum Lengkap / Proses</div>
+            <div class="kpi-val mono" style="color:#92400e;" id="kpiProses">0 RW</div>
+            <div style="font-size:12px;color:#57534e;">Menunggu pelengkapan / verifikasi</div>
+          </div>
+          <div class="kpi-item">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#57534e;">
+              <span>Progres Keseluruhan</span>
+              <strong class="mono" id="kpiPercent" style="color:#1e3a8a;">100%</strong>
+            </div>
+            <div class="progress"><div class="progress-bar" id="kpiBar" style="width:100%;"></div></div>
+            <div class="mono" style="font-size:12px;color:#57534e;margin-top:6px;" id="kpiSub">13 dari 13 RW selesai</div>
+          </div>
+        </div>
+
+        <div class="notice">
+          <div class="mono" style="font-size:12px;color:#92400e;">Pengumuman Penting Desa</div>
+          <h3 id="noticeTitle" style="font-size:18px;margin:4px 0 6px;"></h3>
+          <p id="noticeBody" style="font-size:14px;color:#44403c;margin:0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STRUKTUR ORGANISASI & PANITIA -->
+    <section id="profil-panitia" style="background:#fff;">
+      <div class="container">
+        <div class="section-kicker mono">Transparansi Penyelenggaraan</div>
+        <h2 class="section-title">Struktur Organisasi &amp; Tim Panitia Pemilihan</h2>
+        <p class="section-desc">Susunan penanggung jawab, pengawas, panitia inti desa, dan koordinator wilayah Pemilihan Ketua RW Se-Desa Karanggan Periode 2026–2031.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--line);">Pembina / Penanggung Jawab</h3>
+            <div class="list-row"><span><strong>Kepala Desa Karanggan</strong><br /><small style="color:#57534e;">Penanggung Jawab Umum Pelaksanaan</small></span><strong style="color:#1e3a8a;">ASDI, S.E.</strong></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--line);">Pengawas Pelaksanaan</h3>
+            <div class="list-row"><span><strong>BPD Desa Karanggan</strong></span><span style="color:#1e3a8a;">Badan Permusyawaratan Desa</span></div>
+            <div class="list-row"><span><strong>Babinsa &amp; Bhabinkamtibmas</strong></span><span style="color:#1e3a8a;">TNI / Polri Mitra Desa</span></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--line);">Tim Panitia Inti Desa</h3>
+            <div class="list-row"><span><strong>Ketua Panitia</strong></span><span>Koordinasi 13 RW</span></div>
+            <div class="list-row"><span><strong>Sekretaris</strong></span><span>Administrasi &amp; Arsip</span></div>
+            <div class="list-row"><span><strong>Bendahara</strong></span><span>Keuangan Operasional</span></div>
+            <div class="list-row"><span><strong>Seksi Verifikasi Berkas</strong></span><strong style="color:#1e3a8a;">Kasi Pemerintahan</strong></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:18px;padding-bottom:8px;border-bottom:1px solid var(--line);">Koordinator Wilayah</h3>
+            <div class="list-row"><span><strong>Kadus 1</strong></span><span>Dusun 1 (RW 001 – RW 005)</span></div>
+            <div class="list-row"><span><strong>Kadus 2</strong></span><span>Dusun 2 (RW 006 – RW 008)</span></div>
+            <div class="list-row"><span><strong>Kadus 3</strong></span><span>Dusun 3 (RW 009 – RW 013)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JADWAL & TAHAPAN -->
+    <section id="jadwal-tahapan">
+      <div class="container">
+        <div class="section-kicker mono">Alur &amp; Tenggat Pelaksanaan</div>
+        <h2 class="section-title">Jadwal &amp; Tahapan Pemilihan Ketua RW</h2>
+        <p class="section-desc">Enam tahapan resmi mulai dari sosialisasi hingga pengesahan dan pelantikan Ketua RW terpilih.</p>
+        <div class="grid-3">
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 01</div><h3 style="font-size:17px;margin:6px 0;">Sosialisasi &amp; Pembentukan Panitia</h3><p style="font-size:13px;color:#57534e;margin:0;">Penyampaian tata tertib dan SK Panitia di RW 001–RW 013.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 02</div><h3 style="font-size:17px;margin:6px 0;">Pengambilan &amp; Pendaftaran Formulir Bakal Calon</h3><p style="font-size:13px;color:#57534e;margin:0;">Pengumpulan KTP, KK, Ijazah, Pas Foto 4x6, dan Surat Pernyataan.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 03</div><h3 style="font-size:17px;margin:6px 0;">Verifikasi Kelengkapan Berkas Administrasi</h3><p style="font-size:13px;color:#57534e;margin:0;">Pemeriksaan 9 berkas wajib oleh Kasi Pemerintahan Desa.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 04</div><h3 style="font-size:17px;margin:6px 0;">Penetapan Calon Ketua RW</h3><p style="font-size:13px;color:#57534e;margin:0;">Penetapan calon dan mekanisme Demokrasi / Aklamasi.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 05</div><h3 style="font-size:17px;margin:6px 0;">Pelaksanaan Pemungutan &amp; Penghitungan Suara</h3><p style="font-size:13px;color:#57534e;margin:0;">Pemungutan suara/musyawarah disertai Berita Acara &amp; Daftar Hadir.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">Tahap 06</div><h3 style="font-size:17px;margin:6px 0;">Pengesahan &amp; Pelantikan Ketua RW Terpilih</h3><p style="font-size:13px;color:#57534e;margin:0;">Penerbitan SK Kepala Desa dan pelantikan periode 2026–2031.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DATA RW & REKAPITULASI -->
+    <section id="data-rw" style="background:#fff;">
+      <div id="rekapitulasi-berkas" class="container">
+        <div class="section-kicker mono">Data RW, Kandidat &amp; Rekapitulasi 9 Berkas Wajib</div>
+        <h2 class="section-title">Data RW, Calon &amp; Rekapitulasi Kelengkapan Berkas</h2>
+        <p class="section-desc">Seluruh 13 RW Desa Karanggan (Kadus 1: RW 001–005, Kadus 2: RW 006–008, Kadus 3: RW 009–013). Filter cepat berdasarkan kedusunan, status berkas, atau pencarian.</p>
+
+        <div class="filters no-print">
+          <input type="text" id="searchInput" placeholder="Cari nomor RW, nama Ketua RW, atau RT terpilih..." oninput="renderRw()" />
+          <select id="dusunFilter" onchange="renderRw()">
+            <option value="Semua">Semua Kedusunan</option>
+            <option value="Dusun 1">Kadus 1 (Dusun 1)</option>
+            <option value="Dusun 2">Kadus 2 (Dusun 2)</option>
+            <option value="Dusun 3">Kadus 3 (Dusun 3)</option>
+          </select>
+          <select id="statusFilter" onchange="renderRw()">
+            <option value="Semua">Semua Status Berkas</option>
+            <option value="Lengkap">Lengkap</option>
+            <option value="Belum Lengkap">Belum Lengkap</option>
+            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+            <option value="Belum Proses">Belum Proses</option>
+          </select>
+          <span class="mono" style="font-size:12px;color:#57534e;white-space:nowrap;" id="countLabel">13/13 RW</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nomor RW &amp; Kedusunan</th>
+                <th>Ketua RW &amp; RT Terpilih</th>
+                <th>Metode / Tgl. Pemilihan</th>
+                <th>Skor Berkas</th>
+                <th>Status Verifikasi</th>
+                <th class="no-print" style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rwTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards" id="rwMobileCards"></div>
+      </div>
+    </section>
+
+    <!-- 6. PANDUAN & PERSYARATAN -->
+    <section id="panduan">
+      <div class="container">
+        <div class="section-kicker mono">Acuan Resmi Calon &amp; Panitia RT/RW</div>
+        <h2 class="section-title">Panduan &amp; Daftar Persyaratan Berkas</h2>
+        <p class="section-desc">Dokumen wajib bagi bakal calon Ketua RW dan panitia tingkat RT/RW Desa Karanggan.</p>
+        <div class="grid-3">
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">01.</div><h3 style="font-size:16px;margin:4px 0;">Fotokopi KTP &amp; KK</h3><p style="font-size:13px;color:#57534e;margin:0;">Domisili wilayah RW setempat yang masih berlaku.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">02.</div><h3 style="font-size:16px;margin:4px 0;">Fotokopi Ijazah Terakhir</h3><p style="font-size:13px;color:#57534e;margin:0;">Salinan ijazah pendidikan terakhir yang jelas.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">03.</div><h3 style="font-size:16px;margin:4px 0;">Pas Foto 4x6</h3><p style="font-size:13px;color:#57534e;margin:0;">Pas foto berwarna terbaru ukuran 4x6 (2 lembar).</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">04.</div><h3 style="font-size:16px;margin:4px 0;">Surat Pernyataan Bersedia Menjadi Ketua RW</h3><p style="font-size:13px;color:#57534e;margin:0;">Surat kesanggupan dan pakta integritas bermeterai.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">05.</div><h3 style="font-size:16px;margin:4px 0;">Berita Acara Pemilihan</h3><p style="font-size:13px;color:#57534e;margin:0;">Ditandatangani panitia, saksi, dan Babinsa/Bhabinkamtibmas.</p></div>
+          <div class="card"><div class="mono" style="font-size:12px;color:#1e3a8a;">06.</div><h3 style="font-size:16px;margin:4px 0;">Daftar Hadir Pemilih</h3><p style="font-size:13px;color:#57534e;margin:0;">Presensi warga atau perwakilan KK saat pemilihan.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer id="kontak">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <img src="/assets/aistudio/logo_85913436.png" alt="Logo Pemerintah Desa Karanggan" style="width:36px;height:40px;object-fit:contain;" />
+            <div>
+              <div class="serif" style="font-size:11px;font-weight:700;color:#fff;">Pemerintah Desa Karanggan</div>
+              <div style="font-size:11px;color:#a8a29e;">Kec. Gunung Putri, Kab. Bogor</div>
+            </div>
+          </div>
+          <p style="font-size:13px;color:#d6d3d1;margin:0;">Kantor Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor, Jawa Barat.</p>
+        </div>
+        <div>
+          <h3 style="font-size:15px;color:#fff;margin-bottom:8px;">Kontak Resmi &amp; Pengaduan</h3>
+          <p style="font-size:13px;color:#d6d3d1;margin:0 0 6px;">WhatsApp Sekretariat Panitia: Kasi Pemerintahan Desa</p>
+          <p style="font-size:13px;color:#d6d3d1;margin:0;">Email: <a href="mailto:pemdeskaranggan@bogorkab.go.id" style="color:#93c5fd;">pemdeskaranggan@bogorkab.go.id</a></p>
+        </div>
+        <div>
+          <h3 style="font-size:15px;color:#fff;margin-bottom:8px;">Jam Pelayanan</h3>
+          <p style="font-size:13px;color:#d6d3d1;margin:0;">Senin–Jumat, 08.00–16.00 WIB<br />Sekretariat Panitia Pemilihan Ketua RW</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pemerintah Desa Karanggan — Panitia Pemilihan Ketua RW</span>
+        <span class="no-print"><button type="button" class="btn" onclick="openLoginOrPanel()" style="padding:4px 10px;">Admin-Control</button></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h3 style="font-size:17px;">Login Admin-Control</h3>
+        <button type="button" class="btn" onclick="closeModal('loginModal')">Tutup</button>
+      </div>
+      <form class="modal-body" onsubmit="handleLogin(event)" autocomplete="off">
+        <div id="loginErr" style="color:#b91c1c;font-size:12px;" class="hidden"></div>
+        <div>
+          <label class="field-label" for="loginUser">Username Admin</label>
+          <input id="loginUser" type="text" required placeholder="Masukkan username" />
+        </div>
+        <div>
+          <label class="field-label" for="loginPass">Kata Sandi</label>
+          <input id="loginPass" type="password" required placeholder="Masukkan kata sandi" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Masuk Kontrol Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT RW -->
+  <div id="rwModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="rwModalTitle" style="font-size:17px;">Edit Data RW</h3>
+        <button type="button" class="btn" onclick="closeModal('rwModal')">Tutup</button>
+      </div>
+      <form class="modal-body" onsubmit="handleSaveRw(event)">
+        <input type="hidden" id="editRwId" />
+        <div class="form-grid">
+          <div><label class="field-label">Nama Ketua RW Terpilih</label><input id="fElectedName" type="text" /></div>
+          <div><label class="field-label">Nama RT Terpilih</label><input id="fElectedRt" type="text" /></div>
+          <div><label class="field-label">NIK (16 Digit — Privat Admin)</label><input id="fNik" type="text" maxlength="16" /></div>
+          <div><label class="field-label">No. WhatsApp Ketua RW</label><input id="fWa" type="text" /></div>
+          <div><label class="field-label">Nama Ketua Panitia RW</label><input id="fPanitia" type="text" /></div>
+          <div><label class="field-label">No. HP Panitia RW</label><input id="fPanitiaPhone" type="text" /></div>
+          <div>
+            <label class="field-label">Metode Pemilihan</label>
+            <select id="fMethod">
+              <option value="Demokrasi">Demokrasi</option>
+              <option value="Aklamasi">Aklamasi</option>
+              <option value="Belum Ditentukan">Belum Ditentukan</option>
+            </select>
+          </div>
+          <div><label class="field-label">Tanggal Pemilihan</label><input id="fDate" type="date" /></div>
+          <div>
+            <label class="field-label">Status Verifikasi</label>
+            <select id="fStatus">
+              <option value="Lengkap">Lengkap</option>
+              <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+              <option value="Belum Lengkap">Belum Lengkap</option>
+              <option value="Belum Proses">Belum Proses</option>
+            </select>
+          </div>
+          <div><label class="field-label">Alamat Lengkap</label><input id="fAddress" type="text" /></div>
+        </div>
+        <div>
+          <label class="field-label">Checklist 9 Berkas Wajib</label>
+          <div class="check-grid" id="checklistContainer"></div>
+        </div>
+        <div><label class="field-label">Catatan Verifikasi</label><textarea id="fNotes" rows="2"></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="closeModal('rwModal')">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Data RW</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT SITUS & KEPALA DESA -->
+  <div id="siteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:17px;">Pengaturan Tulisan Penting, Ticker &amp; Foto Kades</h3>
+        <button type="button" class="btn" onclick="closeModal('siteModal')">Tutup</button>
+      </div>
+      <form class="modal-body" onsubmit="handleSaveSite(event)">
+        <div><label class="field-label">Teks Berjalan (Running Ticker)</label><textarea id="sTicker" rows="2"></textarea></div>
+        <div><label class="field-label">Judul Utama</label><input id="sTitle" type="text" /></div>
+        <div><label class="field-label">Subjudul</label><textarea id="sSubtitle" rows="2"></textarea></div>
+        <div><label class="field-label">Judul Pengumuman Penting</label><input id="sNoticeTitle" type="text" /></div>
+        <div><label class="field-label">Isi Pengumuman Penting</label><textarea id="sNoticeBody" rows="3"></textarea></div>
+        <div class="form-grid">
+          <div><label class="field-label">Nama Kepala Desa</label><input id="sKadesName" type="text" /></div>
+          <div><label class="field-label">Ganti Foto Kepala Desa (URL atau Unggah)</label><input id="sKadesFile" type="file" accept="image/*" onchange="handlePhotoFile(event)" /></div>
+        </div>
+        <div><label class="field-label">Sambutan Kepala Desa</label><textarea id="sKadesMsg" rows="3"></textarea></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-ok" onclick="markAllComplete()">Tandai Semua 13 RW Lengkap (9/9)</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn" onclick="logoutAdmin()">Keluar Admin</button>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CHECKLIST_DEF = [
+      ["ktpKk", "01. Fotokopi KTP & KK"],
+      ["ijazahTerakhir", "02. Fotokopi Ijazah Terakhir"],
+      ["pasFoto", "03. Pas Foto 4x6"],
+      ["suratPernyataan", "04. Surat Pernyataan Bersedia"],
+      ["skPanitia", "05. SK Panitia Pemilihan RW"],
+      ["daftarPemilihTetap", "06. Rekap DPT / KK"],
+      ["beritaAcara", "07. Berita Acara Pemilihan"],
+      ["daftarHadir", "08. Daftar Hadir Pemilih"],
+      ["hasilPerhitungan", "09. Rekapitulasi Hasil"]
+    ];
+
+    const ADMIN_HASH = "e13e2b69410e661c4ae0f424fcf568d8fc5f26b73e89f6ee9901bb7aa7db573e";
+    const KEY_SITE = "karanggan_html_site_v1";
+    const KEY_RW = "karanggan_html_rw_v1";
+
+    const DEFAULT_SITE = {
+      heroTitle: "Pemilihan Ketua RW Se-Desa Karanggan Periode 2026–2031",
+      heroSubtitle: "Portal resmi transparansi kelengkapan 9 berkas tim panitia pemilihan (Demokrasi & Aklamasi) serta penetapan Ketua RW dan RT terpilih di wilayah Dusun 1, Dusun 2, dan Dusun 3 (RW 001–RW 013).",
+      tickerText: "Informasi Resmi Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor: Seluruh 13 RW (RW 001–RW 013 di Kadus 1, Kadus 2, dan Kadus 3) telah menyelesaikan seluruh pemberkasan (9/9 Lengkap) Pemilihan Ketua RW Periode 2026–2031.",
+      noticeTitle: "Seluruh 13 RW Telah Menyelesaikan Pemberkasan Lengkap (9/9)",
+      noticeBody: "Seluruh Tim Panitia Pemilihan Ketua RW dari RW 001 hingga RW 013 di wilayah Kedusunan 1, Kedusunan 2, dan Kedusunan 3 telah menyelesaikan seluruh kelengkapan 9 berkas administrasi pemilihan dengan status Lengkap dan terverifikasi oleh Pemerintah Desa Karanggan.",
+      kadesName: "ASDI, S.E.",
+      kadesMessage: "Assalamu’alaikum Warahmatullahi Wabarakatuh. Pemilihan Ketua RW merupakan wujud nyata kedaulatan, demokrasi, dan gotong royong warga di tingkat lingkungan. Saya mengajak seluruh warga Desa Karanggan di Dusun 1, Dusun 2, dan Dusun 3 untuk berpartisipasi secara tertib, jujur, dan adil.",
+      kadesPhotoUrl: "/src/assets/images/kepala_desa_karanggan_asdi.jpg"
+    };
+
+    function allTrueChecklist() {
+      const obj = {};
+      CHECKLIST_DEF.forEach(([k]) => { obj[k] = true; });
+      return obj;
+    }
+
+    function buildDefaultRws() {
+      const list = [];
+      for (let i = 1; i <= 13; i++) {
+        const num = String(i).padStart(3, "0");
+        const dusun = i <= 5 ? "Dusun 1" : i <= 8 ? "Dusun 2" : "Dusun 3";
+        const kadus = i <= 5 ? "Kadus 1" : i <= 8 ? "Kadus 2" : "Kadus 3";
+        list.push({
+          rwId: "rw-" + num,
+          rwLabel: "RW " + num,
+          dusun,
+          kadus,
+          electedName: "",
+          electedRtName: "",
+          nik: "",
+          wa: "",
+          address: "",
+          committeeChair: "",
+          committeePhone: "",
+          method: "Demokrasi",
+          electionDate: "",
+          status: "Lengkap",
+          notes: "Seluruh 9 berkas administrasi telah selesai dan lengkap.",
+          checklist: allTrueChecklist()
+        });
+      }
+      return list;
+    }
+
+    let siteData = JSON.parse(localStorage.getItem(KEY_SITE) || "null") || DEFAULT_SITE;
+    let rwData = JSON.parse(localStorage.getItem(KEY_RW) || "null") || buildDefaultRws();
+    let isAdmin = sessionStorage.getItem("karanggan_html_admin") === "true";
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function scoreChecklist(ch) {
+      return CHECKLIST_DEF.reduce((acc, [k]) => acc + (ch && ch[k] ? 1 : 0), 0);
+    }
+
+    function badgeClass(status) {
+      if (status === "Lengkap") return "badge badge-ok";
+      if (status === "Belum Lengkap") return "badge badge-warn";
+      if (status === "Menunggu Verifikasi") return "badge badge-info";
+      return "badge badge-muted";
+    }
+
+    function updateClock() {
+      const now = new Date();
+      try {
+        const t = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now).replace(/\./g, ":");
+        const d = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", weekday: "short", day: "2-digit", month: "short", year: "numeric" }).format(now);
+        document.getElementById("wibClock").textContent = d + " · " + t + " WIB";
+      } catch {
+        document.getElementById("wibClock").textContent = now.toLocaleTimeString("id-ID") + " WIB";
+      }
+    }
+
+    function renderSite() {
+      document.getElementById("heroTitle").textContent = siteData.heroTitle;
+      document.getElementById("heroSubtitle").textContent = siteData.heroSubtitle;
+      document.getElementById("noticeTitle").textContent = siteData.noticeTitle;
+      document.getElementById("noticeBody").textContent = siteData.noticeBody;
+      document.getElementById("kadesNameText").textContent = siteData.kadesName;
+      document.getElementById("kadesCapName").textContent = siteData.kadesName;
+      document.getElementById("kadesMessageText").textContent = siteData.kadesMessage;
+      document.getElementById("kadesPhotoImg").src = siteData.kadesPhotoUrl || DEFAULT_SITE.kadesPhotoUrl;
+
+      const tk = esc(siteData.tickerText);
+      document.getElementById("tickerTrack").innerHTML = "<span>" + tk + "</span><span>" + tk + "</span>";
+
+      const adminBtn = document.getElementById("adminBtn");
+      adminBtn.textContent = isAdmin ? "Panel Admin" : "Login Admin";
+      adminBtn.className = isAdmin ? "btn btn-primary" : "btn btn-dark";
+      document.getElementById("editSiteBtn").classList.toggle("hidden", !isAdmin);
+    }
+
+    function renderRw() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const d = document.getElementById("dusunFilter").value;
+      const s = document.getElementById("statusFilter").value;
+
+      const total = rwData.length;
+      const lengkap = rwData.filter(r => r.status === "Lengkap").length;
+      const proses = rwData.filter(r => r.status === "Belum Lengkap" || r.status === "Menunggu Verifikasi").length;
+      const pct = total ? Math.round((lengkap / total) * 100) : 0;
+
+      document.getElementById("kpiTotal").textContent = total + " RW";
+      document.getElementById("kpiLengkap").textContent = lengkap + " RW";
+      document.getElementById("kpiProses").textContent = proses + " RW";
+      document.getElementById("kpiPercent").textContent = pct + "%";
+      document.getElementById("kpiBar").style.width = pct + "%";
+      document.getElementById("kpiSub").textContent = lengkap + " dari " + total + " RW selesai";
+
+      const filtered = rwData.filter(r => {
+        const md = d === "Semua" || r.dusun === d;
+        const ms = s === "Semua" || r.status === s;
+        const mq = !q ||
+          r.rwLabel.toLowerCase().includes(q) ||
+          r.dusun.toLowerCase().includes(q) ||
+          (r.electedName || "").toLowerCase().includes(q) ||
+          (r.electedRtName || "").toLowerCase().includes(q);
+        return md && ms && mq;
+      });
+
+      document.getElementById("countLabel").textContent = filtered.length + "/13 RW";
+
+      document.getElementById("rwTableBody").innerHTML = filtered.map(r => {
+        const sc = scoreChecklist(r.checklist);
+        return `<tr>
+          <td><strong class="mono">${esc(r.rwLabel)}</strong><br /><small style="color:#57534e;">${esc(r.kadus)} · ${esc(r.dusun)}</small></td>
+          <td><strong>${esc(r.electedName || "Ketua RW belum diinput")}</strong><br /><small style="color:#57534e;">RT Terpilih: ${esc(r.electedRtName || "—")}</small></td>
+          <td>${esc(r.method)}<br /><small class="mono" style="color:#57534e;">${esc(r.electionDate || "Jadwal belum diisi")}</small></td>
+          <td class="mono"><strong>${sc}/9</strong></td>
+          <td><span class="${badgeClass(r.status)}">${esc(r.status)}</span></td>
+          <td class="no-print" style="text-align:right;">
+            ${isAdmin ? `<button type="button" class="btn btn-primary" onclick="openRwModal('${r.rwId}')">Edit / Update</button>` : `<span style="font-size:11px;color:#78716c;">Terverifikasi</span>`}
+          </td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("rwMobileCards").innerHTML = filtered.map(r => {
+        const sc = scoreChecklist(r.checklist);
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px;">
+            <div><strong class="mono">${esc(r.rwLabel)}</strong><br /><small style="color:#57534e;">${esc(r.kadus)} · ${esc(r.method)}</small></div>
+            <span class="${badgeClass(r.status)}">${esc(r.status)}</span>
+          </div>
+          <div style="font-size:13px;">
+            <div><strong>Ketua RW:</strong> ${esc(r.electedName || "Belum diinput")}</div>
+            <div><strong>RT Terpilih:</strong> ${esc(r.electedRtName || "—")}</div>
+            <div class="mono"><strong>Skor Berkas:</strong> ${sc}/9</div>
+          </div>
+          ${isAdmin ? `<div style="margin-top:10px;"><button type="button" class="btn btn-primary" style="width:100%;" onclick="openRwModal('${r.rwId}')">Edit / Update</button></div>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openLoginOrPanel() {
+      if (isAdmin) { openSiteModal(); } else { openModal("loginModal"); }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById("loginUser").value.trim().toLowerCase();
+      const p = document.getElementById("loginPass").value;
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      if (u === "admin" && hex === ADMIN_HASH) {
+        isAdmin = true;
+        sessionStorage.setItem("karanggan_html_admin", "true");
+        document.getElementById("loginUser").value = "";
+        document.getElementById("loginPass").value = "";
+        document.getElementById("loginErr").classList.add("hidden");
+        closeModal("loginModal");
+        renderSite();
+        renderRw();
+      } else {
+        const err = document.getElementById("loginErr");
+        err.textContent = "Username atau kata sandi tidak sesuai.";
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem("karanggan_html_admin");
+      closeModal("siteModal");
+      renderSite();
+      renderRw();
+    }
+
+    function openRwModal(rwId) {
+      const r = rwData.find(x => x.rwId === rwId);
+      if (!r) return;
+      document.getElementById("editRwId").value = r.rwId;
+      document.getElementById("rwModalTitle").textContent = "Edit Data & 9 Berkas — " + r.rwLabel;
+      document.getElementById("fElectedName").value = r.electedName || "";
+      document.getElementById("fElectedRt").value = r.electedRtName || "";
+      document.getElementById("fNik").value = r.nik || "";
+      document.getElementById("fWa").value = r.wa || "";
+      document.getElementById("fPanitia").value = r.committeeChair || "";
+      document.getElementById("fPanitiaPhone").value = r.committeePhone || "";
+      document.getElementById("fMethod").value = r.method || "Demokrasi";
+      document.getElementById("fDate").value = r.electionDate || "";
+      document.getElementById("fStatus").value = r.status || "Lengkap";
+      document.getElementById("fAddress").value = r.address || "";
+      document.getElementById("fNotes").value = r.notes || "";
+      document.getElementById("checklistContainer").innerHTML = CHECKLIST_DEF.map(([k, lbl]) =>
+        `<label class="check-item"><input type="checkbox" id="chk_${k}" ${r.checklist && r.checklist[k] ? "checked" : ""} /><span>${lbl}</span></label>`
+      ).join("");
+      openModal("rwModal");
+    }
+
+    function handleSaveRw(e) {
+      e.preventDefault();
+      const id = document.getElementById("editRwId").value;
+      const idx = rwData.findIndex(x => x.rwId === id);
+      if (idx === -1) return;
+      const ch = {};
+      CHECKLIST_DEF.forEach(([k]) => { ch[k] = document.getElementById("chk_" + k).checked; });
+      rwData[idx] = {
+        ...rwData[idx],
+        electedName: document.getElementById("fElectedName").value.trim(),
+        electedRtName: document.getElementById("fElectedRt").value.trim(),
+        nik: document.getElementById("fNik").value.trim(),
+        wa: document.getElementById("fWa").value.trim(),
+        committeeChair: document.getElementById("fPanitia").value.trim(),
+        committeePhone: document.getElementById("fPanitiaPhone").value.trim(),
+        method: document.getElementById("fMethod").value,
+        electionDate: document.getElementById("fDate").value,
+        status: document.getElementById("fStatus").value,
+        address: document.getElementById("fAddress").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        checklist: ch
+      };
+      localStorage.setItem(KEY_RW, JSON.stringify(rwData));
+      closeModal("rwModal");
+      renderRw();
+    }
+
+    function openSiteModal() {
+      document.getElementById("sTicker").value = siteData.tickerText;
+      document.getElementById("sTitle").value = siteData.heroTitle;
+      document.getElementById("sSubtitle").value = siteData.heroSubtitle;
+      document.getElementById("sNoticeTitle").value = siteData.noticeTitle;
+      document.getElementById("sNoticeBody").value = siteData.noticeBody;
+      document.getElementById("sKadesName").value = siteData.kadesName;
+      document.getElementById("sKadesMsg").value = siteData.kadesMessage;
+      openModal("siteModal");
+    }
+
+    function handlePhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { siteData.kadesPhotoUrl = String(reader.result); };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveSite(e) {
+      e.preventDefault();
+      siteData.tickerText = document.getElementById("sTicker").value.trim();
+      siteData.heroTitle = document.getElementById("sTitle").value.trim();
+      siteData.heroSubtitle = document.getElementById("sSubtitle").value.trim();
+      siteData.noticeTitle = document.getElementById("sNoticeTitle").value.trim();
+      siteData.noticeBody = document.getElementById("sNoticeBody").value.trim();
+      siteData.kadesName = document.getElementById("sKadesName").value.trim();
+      siteData.kadesMessage = document.getElementById("sKadesMsg").value.trim();
+      localStorage.setItem(KEY_SITE, JSON.stringify(siteData));
+      closeModal("siteModal");
+      renderSite();
+    }
+
+    function markAllComplete() {
+      rwData = rwData.map(r => ({
+        ...r,
+        checklist: allTrueChecklist(),
+        status: "Lengkap",
+        notes: r.notes || "Seluruh 9 berkas administrasi telah selesai dan lengkap."
+      }));
+      localStorage.setItem(KEY_RW, JSON.stringify(rwData));
+      renderRw();
+      closeModal("siteModal");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    renderSite();
+    renderRw();
+  </script>
+</body>
+</html>

@@ -10,7 +10,11 @@ import { HeroAndNoticeSection } from './components/HeroAndNoticeSection';
 import { PanduanSection } from './components/PanduanSection';
 import { RwDataRecapSection } from './components/RwDataRecapSection';
 import { RwEditModal } from './components/RwEditModal';
-import { DEFAULT_SITE_SETTINGS, mergeRwRecords } from './lib/defaultData';
+import {
+  DEFAULT_SITE_SETTINGS,
+  createCompletedChecklist,
+  mergeRwRecords,
+} from './lib/defaultData';
 import {
   checkUserIsAdmin,
   fetchRwPrivateMap,
@@ -185,6 +189,50 @@ function PortalContent() {
     }));
   }
 
+  async function handleMarkAllComplete() {
+    const nextPubMap: Record<string, RwPublicRecord> = { ...(localOverrides.rwPublic || {}) };
+    const nextPrivMap: Record<string, RwPrivateRecord> = { ...(localOverrides.rwPrivate || {}) };
+
+    for (const rw of rwRecords) {
+      const { privateData, isPersisted: _p, ...rest } = rw;
+      const updatedPub: RwPublicRecord = {
+        ...rest,
+        checklist: createCompletedChecklist(),
+        berkasStatus: 'Lengkap',
+        electedTermStatus: 'Terpilih',
+        berkasNotes:
+          rest.berkasNotes || 'Seluruh 9 berkas administrasi telah selesai dan lengkap.',
+      };
+      const updatedPriv: RwPrivateRecord = {
+        rwId: rw.rwId,
+        nik: privateData?.nik || '',
+        fullAddress: privateData?.fullAddress || '',
+        whatsapp: privateData?.whatsapp || '',
+        committeePhone: privateData?.committeePhone || '',
+      };
+
+      const check = validateRwInput(updatedPub, updatedPriv);
+      if (!check.valid) continue;
+
+      if (isGoogleAdmin && user) {
+        await saveRwRecord(updatedPub, updatedPriv, user.uid);
+      }
+      saveLocalRw(check.sanitizedPublic, check.sanitizedPrivate);
+      nextPubMap[check.sanitizedPublic.rwId] = check.sanitizedPublic;
+      nextPrivMap[check.sanitizedPrivate.rwId] = check.sanitizedPrivate;
+    }
+
+    if (isGoogleAdmin && user) {
+      await refreshPrivate();
+    }
+
+    setLocalOverrides((prev) => ({
+      ...prev,
+      rwPublic: nextPubMap,
+      rwPrivate: nextPrivMap,
+    }));
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#1C1917]">
       <Header
@@ -252,6 +300,7 @@ function PortalContent() {
           settingsPersisted={settingsPersisted}
           rwRecords={rwRecords}
           onSaveSettings={handleSaveSettings}
+          onMarkAllComplete={handleMarkAllComplete}
           onOpenRwEditor={(rwId) => setEditRwId(rwId)}
           onLocalLogout={() => {
             setLocalAdminSession(false);
