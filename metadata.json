@@ -1,0 +1,6 @@
+{
+  "name": "Portal Pemilihan Ketua RW Desa Karanggan",
+  "description": "Sistem informasi resmi Pemilihan Ketua RW se-Desa Karanggan (Dusun 1, Dusun 2, dan Dusun 3 — RW 001 hingga RW 013), kelengkapan berkas panitia, daftar ketua RW terpilih, serta kontrol admin Kepala Desa Karanggan ASDI, S.E.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

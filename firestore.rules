@@ -1,0 +1,292 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRwId(id) {
+      return id is string && id.size() <= 10 && id.matches('^rw-(00[1-9]|01[0-3])$');
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'alhadie85@gmail.com'
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'heroTitle',
+          'heroSubtitle',
+          'electionPeriod',
+          'importantNoticeTitle',
+          'importantNoticeBody',
+          'kadesName',
+          'kadesTitle',
+          'kadesMessage',
+          'kadesPhotoUrl',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'heroTitle',
+          'heroSubtitle',
+          'electionPeriod',
+          'importantNoticeTitle',
+          'importantNoticeBody',
+          'tickerText',
+          'kadesName',
+          'kadesTitle',
+          'kadesMessage',
+          'kadesPhotoUrl',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.heroTitle is string && data.heroTitle.size() >= 3 && data.heroTitle.size() <= 160 &&
+        data.heroSubtitle is string && data.heroSubtitle.size() >= 3 && data.heroSubtitle.size() <= 400 &&
+        data.electionPeriod is string && data.electionPeriod.size() >= 3 && data.electionPeriod.size() <= 80 &&
+        data.importantNoticeTitle is string && data.importantNoticeTitle.size() >= 3 && data.importantNoticeTitle.size() <= 160 &&
+        data.importantNoticeBody is string && data.importantNoticeBody.size() >= 3 && data.importantNoticeBody.size() <= 2000 &&
+        (!('tickerText' in data) || (data.tickerText is string && data.tickerText.size() <= 500)) &&
+        data.kadesName is string && data.kadesName.size() >= 2 && data.kadesName.size() <= 120 &&
+        data.kadesTitle is string && data.kadesTitle.size() >= 2 && data.kadesTitle.size() <= 120 &&
+        data.kadesMessage is string && data.kadesMessage.size() >= 3 && data.kadesMessage.size() <= 2000 &&
+        data.kadesPhotoUrl is string && data.kadesPhotoUrl.size() <= 400000 &&
+        data.updatedAt == request.time &&
+        data.updatedBy is string && isValidId(data.updatedBy) && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidChecklist(checklist) {
+      return checklist is map &&
+        checklist.keys().hasAll([
+          'skPanitia',
+          'beritaAcara',
+          'daftarHadir',
+          'daftarPemilihTetap',
+          'hasilPerhitungan',
+          'suratPernyataan'
+        ]) &&
+        checklist.keys().hasOnly([
+          'skPanitia',
+          'beritaAcara',
+          'daftarHadir',
+          'daftarPemilihTetap',
+          'hasilPerhitungan',
+          'suratPernyataan',
+          'ktpKk',
+          'ijazahTerakhir',
+          'pasFoto'
+        ]) &&
+        checklist.skPanitia is bool &&
+        checklist.beritaAcara is bool &&
+        checklist.daftarHadir is bool &&
+        checklist.daftarPemilihTetap is bool &&
+        checklist.hasilPerhitungan is bool &&
+        checklist.suratPernyataan is bool &&
+        (!('ktpKk' in checklist) || checklist.ktpKk is bool) &&
+        (!('ijazahTerakhir' in checklist) || checklist.ijazahTerakhir is bool) &&
+        (!('pasFoto' in checklist) || checklist.pasFoto is bool);
+    }
+
+    function isValidRwPublic(data, rwId) {
+      return data.keys().hasAll([
+          'rwId',
+          'rwNumber',
+          'rwLabel',
+          'dusun',
+          'selectionMethod',
+          'committeeChair',
+          'submissionDate',
+          'checklist',
+          'berkasStatus',
+          'berkasNotes',
+          'electedName',
+          'electedTermStatus',
+          'maskedNik',
+          'publicAddressArea',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'rwId',
+          'rwNumber',
+          'rwLabel',
+          'dusun',
+          'selectionMethod',
+          'committeeChair',
+          'submissionDate',
+          'electionDate',
+          'checklist',
+          'berkasStatus',
+          'berkasNotes',
+          'electedName',
+          'electedRtName',
+          'electedTermStatus',
+          'maskedNik',
+          'publicAddressArea',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.rwId is string && data.rwId == rwId && isValidRwId(data.rwId) &&
+        data.rwNumber is string && data.rwNumber.size() == 3 && data.rwNumber.matches('^(00[1-9]|01[0-3])$') &&
+        data.rwLabel is string && data.rwLabel.size() >= 4 && data.rwLabel.size() <= 20 &&
+        data.dusun is string && data.dusun.size() <= 20 && data.dusun in ['Dusun 1', 'Dusun 2', 'Dusun 3'] &&
+        data.selectionMethod is string && data.selectionMethod.size() <= 30 && data.selectionMethod in ['Demokrasi', 'Aklamasi', 'Belum Ditentukan'] &&
+        data.committeeChair is string && data.committeeChair.size() <= 120 &&
+        data.submissionDate is string && data.submissionDate.size() <= 40 &&
+        (!('electionDate' in data) || (data.electionDate is string && data.electionDate.size() <= 40)) &&
+        isValidChecklist(data.checklist) &&
+        data.berkasStatus is string && data.berkasStatus.size() <= 30 && data.berkasStatus in ['Lengkap', 'Belum Lengkap', 'Menunggu Verifikasi', 'Belum Proses', 'Proses', 'Belum Masuk'] &&
+        data.berkasNotes is string && data.berkasNotes.size() <= 500 &&
+        data.electedName is string && data.electedName.size() <= 120 &&
+        (!('electedRtName' in data) || (data.electedRtName is string && data.electedRtName.size() <= 160)) &&
+        data.electedTermStatus is string && data.electedTermStatus.size() <= 30 && data.electedTermStatus in ['Terpilih', 'Menunggu Penetapan'] &&
+        data.maskedNik is string && data.maskedNik.size() <= 30 &&
+        data.publicAddressArea is string && data.publicAddressArea.size() <= 160 &&
+        data.updatedAt == request.time &&
+        data.updatedBy is string && isValidId(data.updatedBy) && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidRwPrivate(data, rwId) {
+      return data.keys().hasAll([
+          'rwId',
+          'nik',
+          'fullAddress',
+          'whatsapp',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'rwId',
+          'nik',
+          'fullAddress',
+          'whatsapp',
+          'committeePhone',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.rwId is string && data.rwId == rwId && isValidRwId(data.rwId) &&
+        data.nik is string && data.nik.size() <= 20 && data.nik.matches('^$|^[0-9]{16}$') &&
+        data.fullAddress is string && data.fullAddress.size() <= 300 &&
+        data.whatsapp is string && data.whatsapp.size() <= 25 && data.whatsapp.matches('^$|^[0-9+\\-\\s]{8,20}$') &&
+        (!('committeePhone' in data) || (data.committeePhone is string && data.committeePhone.size() <= 25 && data.committeePhone.matches('^$|^[0-9+\\-\\s]{8,20}$'))) &&
+        data.updatedAt == request.time &&
+        data.updatedBy is string && isValidId(data.updatedBy) && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidAdminUser(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        data.uid is string && data.uid == adminId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() <= 120 &&
+        data.role is string && data.role == 'admin' &&
+        data.createdAt == request.time;
+    }
+
+    // --- Collection Rules ---
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'main';
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(settingId) && settingId == 'main' && isValidSiteSettings(incoming());
+      allow update: if isAdmin() && isValidId(settingId) && settingId == 'main' && isValidSiteSettings(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroTitle',
+          'heroSubtitle',
+          'electionPeriod',
+          'importantNoticeTitle',
+          'importantNoticeBody',
+          'tickerText',
+          'kadesName',
+          'kadesTitle',
+          'kadesMessage',
+          'kadesPhotoUrl',
+          'updatedAt',
+          'updatedBy'
+        ]);
+      allow delete: if false;
+    }
+
+    match /rwPublic/{rwId} {
+      allow get: if isValidRwId(rwId);
+      allow list: if resource.data.dusun in ['Dusun 1', 'Dusun 2', 'Dusun 3'];
+      allow create: if isAdmin() && isValidRwId(rwId) && isValidRwPublic(incoming(), rwId);
+      allow update: if isAdmin() && isValidRwId(rwId) && isValidRwPublic(incoming(), rwId) &&
+        incoming().rwId == existing().rwId &&
+        incoming().rwNumber == existing().rwNumber &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'rwLabel',
+          'dusun',
+          'selectionMethod',
+          'committeeChair',
+          'submissionDate',
+          'electionDate',
+          'checklist',
+          'berkasStatus',
+          'berkasNotes',
+          'electedName',
+          'electedRtName',
+          'electedTermStatus',
+          'maskedNik',
+          'publicAddressArea',
+          'updatedAt',
+          'updatedBy'
+        ]);
+      allow delete: if false;
+    }
+
+    match /rwPrivate/{rwId} {
+      allow get: if isAdmin() && isValidRwId(rwId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidRwId(rwId) && isValidRwPrivate(incoming(), rwId);
+      allow update: if isAdmin() && isValidRwId(rwId) && isValidRwPrivate(incoming(), rwId) &&
+        incoming().rwId == existing().rwId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'nik',
+          'fullAddress',
+          'whatsapp',
+          'committeePhone',
+          'updatedAt',
+          'updatedBy'
+        ]);
+      allow delete: if false;
+    }
+
+    match /admins/{adminId} {
+      allow get: if (isVerified() && request.auth.uid == adminId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(adminId) && isValidAdminUser(incoming(), adminId);
+      allow update: if isAdmin() && isValidId(adminId) && isValidAdminUser(incoming(), adminId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'role']);
+      allow delete: if isAdmin() && isValidId(adminId) && adminId != request.auth.uid;
+    }
+  }
+}
