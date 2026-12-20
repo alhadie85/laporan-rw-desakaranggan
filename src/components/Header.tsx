@@ -10,12 +10,9 @@ interface HeaderProps {
 
 const NAV_ITEMS = [
   { label: 'Beranda', href: '#beranda' },
-  { label: 'Profil Panitia', href: '#profil-panitia' },
-  { label: 'Jadwal & Tahapan', href: '#jadwal-tahapan' },
-  { label: 'Data RW & Kandidat', href: '#data-rw' },
-  { label: 'Rekapitulasi Berkas', href: '#rekapitulasi-berkas' },
+  { label: 'Data RW', href: '#data-rw' },
   { label: 'Panduan', href: '#panduan' },
-  { label: 'Kontak/Pengaduan', href: '#kontak' },
+  { label: 'Kontak', href: '#kontak' },
 ];
 
 function formatWibClock(now: Date): string {
@@ -58,7 +55,7 @@ export function Header({
 
   const cleanTicker =
     tickerText.trim() ||
-    'Pengumuman Resmi Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor: Pemilihan Ketua RW Periode 2026–2031 di 13 RW.';
+    'Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor · Pemilihan Ketua RW Periode 2027–2030 · Kasi Pemerintahan : hadilatif.';
 
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-stone-200 shadow-xs">

@@ -57,7 +57,7 @@ export const CHECKLIST_ITEMS: Array<{
   {
     key: 'ijazahTerakhir',
     label: 'Fotokopi Ijazah Terakhir',
-    description: 'Bukti pendidikan terakhir bakal calon Ketua RW.',
+    description: 'Bukti pendidikan terakhir Ketua RW.',
   },
   {
     key: 'pasFoto',

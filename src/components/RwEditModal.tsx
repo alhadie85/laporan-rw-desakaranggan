@@ -117,10 +117,10 @@ export function RwEditModal({ isOpen, rwRecord, onClose, onSave }: RwEditModalPr
             </p>
           )}
 
-          {/* Data Ketua RW & RT Terpilih */}
+          {/* Data Ketua RW Terpilih */}
           <div className="bg-white border border-stone-200 rounded-lg p-5 space-y-4">
             <h3 className="font-serif text-base font-semibold text-stone-900 border-b border-stone-100 pb-2">
-              Data Ketua RW Terpilih &amp; RT Terpilih
+              Data Ketua RW Terpilih
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -135,22 +135,6 @@ export function RwEditModal({ isOpen, rwRecord, onClose, onSave }: RwEditModalPr
                     setPubForm({ ...pubForm, electedName: e.target.value })
                   }
                   placeholder="Nama lengkap Ketua RW"
-                  className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-medium text-stone-700 mb-1">
-                  Nama RT Terpilih
-                </label>
-                <input
-                  type="text"
-                  maxLength={160}
-                  value={pubForm.electedRtName}
-                  onChange={(e) =>
-                    setPubForm({ ...pubForm, electedRtName: e.target.value })
-                  }
-                  placeholder="Contoh: RT 01 Bpk. Ahmad, RT 02 Bpk. Budi"
                   className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A]"
                 />
               </div>
@@ -396,7 +380,7 @@ export function RwEditModal({ isOpen, rwRecord, onClose, onSave }: RwEditModalPr
                 onChange={(e) =>
                   setPubForm({ ...pubForm, berkasNotes: e.target.value })
                 }
-                placeholder="Catatan pemeriksaan oleh Kasi Pemerintahan / Panitia Desa..."
+                placeholder="Catatan pemeriksaan oleh Kasi Pemerintahan : hadilatif / Panitia Desa..."
                 className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
               />
             </div>

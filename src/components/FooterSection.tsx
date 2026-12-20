@@ -49,7 +49,7 @@ export function FooterSection({
             <ul className="space-y-2.5 text-xs sm:text-sm text-stone-300">
               <li className="flex items-center gap-2.5">
                 <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>WhatsApp Sekretariat Panitia: Hubungi Kasi Pemerintahan Desa</span>
+                <span>Kasi Pemerintahan : hadilatif</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-blue-300 shrink-0" />
@@ -78,7 +78,7 @@ export function FooterSection({
         </div>
 
         <div className="pt-6 border-t border-stone-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-400">
-          <p>© 2026 Pemerintah Desa Karanggan — Panitia Pemilihan Ketua RW</p>
+          <p>© 2026 Pemerintah Desa Karanggan — Pemilihan Ketua RW Periode 2027–2030</p>
           <div className="flex items-center gap-5 no-print">
             <a href="#beranda" className="hover:text-white">
               Beranda

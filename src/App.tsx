@@ -2,7 +2,6 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AdminControlDrawer, type AdminTab } from './components/AdminControlDrawer';
 import { AdminLoginModal } from './components/AdminLoginModal';
-import { CommitteeAndTimelineSection } from './components/CommitteeAndTimelineSection';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FooterSection } from './components/FooterSection';
 import { Header } from './components/Header';
@@ -11,6 +10,7 @@ import { PanduanSection } from './components/PanduanSection';
 import { RwDataRecapSection } from './components/RwDataRecapSection';
 import { RwEditModal } from './components/RwEditModal';
 import {
+  DEFAULT_KADES_PHOTO_URL,
   DEFAULT_SITE_SETTINGS,
   createCompletedChecklist,
   mergeRwRecords,
@@ -127,14 +127,22 @@ function PortalContent() {
     }
   }, [authReady, isGoogleAdmin, refreshPrivate]);
 
-  const settings = useMemo<SiteSettings>(
-    () => ({
+  const settings = useMemo<SiteSettings>(() => {
+    const merged: SiteSettings = {
       ...DEFAULT_SITE_SETTINGS,
       ...remoteSettings,
       ...(localOverrides.settings || {}),
-    }),
-    [remoteSettings, localOverrides.settings],
-  );
+    };
+    const oldDefaults = new Set([
+      '',
+      '/src/assets/images/kepala_desa_karanggan_asdi.jpg',
+      '/src/assets/images/kades_asdi_portrait_1797345771978.jpg',
+      '/assets/aistudio/photo_2026-12-15_22-30-48_13a4de1a.jpg',
+    ]);
+    const currentUrl = (merged.kadesPhotoUrl || '').trim();
+    const isOldDefault = oldDefaults.has(currentUrl);
+    return isOldDefault ? { ...merged, kadesPhotoUrl: DEFAULT_KADES_PHOTO_URL } : merged;
+  }, [remoteSettings, localOverrides.settings]);
 
   const rwRecords = useMemo(
     () => mergeRwRecords(rwPublicDocs, rwPrivateMap, localOverrides),
@@ -249,8 +257,6 @@ function PortalContent() {
           isAdmin={isAdmin}
           onEditNoticeClick={() => openAdminAt('settings')}
         />
-
-        <CommitteeAndTimelineSection />
 
         <RwDataRecapSection
           rwRecords={rwRecords}

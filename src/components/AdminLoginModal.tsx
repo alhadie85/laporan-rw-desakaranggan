@@ -190,7 +190,7 @@ export function AdminLoginModal({
               {loginMode === 'local' ? (
                 <form onSubmit={handleLocalSubmit} className="space-y-4" autoComplete="off">
                   <p className="text-xs text-stone-600 leading-relaxed">
-                    Masuk untuk mengelola kelengkapan 9 berkas RW, data Ketua RW &amp; RT
+                    Masuk untuk mengelola kelengkapan 9 berkas RW, data Ketua RW
                     terpilih, teks berjalan, serta foto Kepala Desa Karanggan.
                   </p>
                   <div>

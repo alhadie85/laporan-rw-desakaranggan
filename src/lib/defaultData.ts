@@ -7,19 +7,19 @@ import type {
 } from '../types/election';
 import { normalizeBerkasStatus, normalizeChecklist } from './validation';
 
-export const DEFAULT_KADES_PHOTO_URL = '/src/assets/images/kepala_desa_karanggan_asdi.jpg';
+export const DEFAULT_KADES_PHOTO_URL = '/assets/aistudio/kepala_desa_karanggan__2__13a4de1a.jpg';
 export const HERO_BALAI_DESA_URL = '/src/assets/images/desa_karanggan_hero_1797345774051.jpg';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  heroTitle: 'Pemilihan Ketua RW Se-Desa Karanggan Periode 2026–2031',
+  heroTitle: 'Pemilihan Ketua RW Se-Desa Karanggan Periode 2027–2030',
   heroSubtitle:
-    'Portal resmi transparansi kelengkapan 9 berkas tim panitia pemilihan (Demokrasi & Aklamasi) serta penetapan Ketua RW dan RT terpilih di wilayah Dusun 1, Dusun 2, dan Dusun 3 (RW 001–RW 013).',
-  electionPeriod: 'Periode 2026–2031',
+    'Portal resmi rekapitulasi kelengkapan 9 berkas panitia pemilihan (Demokrasi & Aklamasi) dan daftar Ketua RW terpilih di Dusun 1, Dusun 2, dan Dusun 3 (RW 001–RW 013).',
+  electionPeriod: 'Periode 2027–2030',
   importantNoticeTitle: 'Seluruh 13 RW Telah Menyelesaikan Pemberkasan Lengkap (9/9)',
   importantNoticeBody:
-    'Seluruh Tim Panitia Pemilihan Ketua RW dari RW 001 hingga RW 013 di wilayah Kedusunan 1, Kedusunan 2, dan Kedusunan 3 telah menyelesaikan seluruh kelengkapan 9 berkas administrasi pemilihan dengan status Lengkap dan terverifikasi oleh Pemerintah Desa Karanggan.',
+    'Seluruh Panitia Pemilihan Ketua RW dari RW 001 hingga RW 013 (Dusun 1, Dusun 2, dan Dusun 3) telah menyelesaikan 9 berkas administrasi dengan status Lengkap dan terverifikasi oleh Kasi Pemerintahan : hadilatif.',
   tickerText:
-    'Informasi Resmi Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor: Seluruh 13 RW (RW 001–RW 013 di Kadus 1, Kadus 2, dan Kadus 3) telah menyelesaikan seluruh pemberkasan (9/9 Lengkap) Pemilihan Ketua RW Periode 2026–2031.',
+    'Pemerintah Desa Karanggan, Kec. Gunung Putri, Kab. Bogor · Pemilihan Ketua RW Periode 2027–2030 · Seluruh 13 RW (RW 001–RW 013) telah lengkap 9/9 berkas · Kasi Pemerintahan : hadilatif.',
   kadesName: 'ASDI, S.E.',
   kadesTitle: 'Kepala Desa Karanggan',
   kadesMessage:
@@ -73,7 +73,7 @@ export const COMMITTEE_STRUCTURE = [
       { role: 'Ketua Panitia', name: 'Panitia Tingkat Desa', detail: 'Koordinasi Penyelenggaraan 13 RW' },
       { role: 'Sekretaris', name: 'Sekretariat Panitia', detail: 'Administrasi & Arsip Berita Acara' },
       { role: 'Bendahara', name: 'Keuangan Panitia', detail: 'Pengelolaan Operasional Pemilihan' },
-      { role: 'Seksi Verifikasi Berkas', name: 'Kasi Pemerintahan', detail: 'Pemeriksaan 9 Berkas Wajib Calon & Panitia' },
+      { role: 'Seksi Verifikasi Berkas', name: 'Kasi Pemerintahan : hadilatif', detail: 'Pemeriksaan 9 Berkas Wajib Panitia RW' },
     ],
   },
   {
@@ -92,28 +92,28 @@ export const ELECTION_TIMELINE = [
     title: 'Sosialisasi & Pembentukan Panitia',
     period: 'Tahap Persiapan',
     description:
-      'Penyampaian tata tertib pemilihan Ketua RW Periode 2026–2031 kepada warga serta penerbitan SK Panitia di tingkat RW 001 hingga RW 013.',
+      'Penyampaian tata tertib pemilihan Ketua RW Periode 2027–2030 kepada warga serta penerbitan SK Panitia di RW 001 hingga RW 013.',
   },
   {
     step: '02',
-    title: 'Pengambilan & Pendaftaran Formulir Bakal Calon',
+    title: 'Pengambilan & Pendaftaran Formulir',
     period: 'Tahap Penjaringan',
     description:
-      'Bakal calon Ketua RW mengambil formulir, melengkapi KTP, KK, Ijazah Terakhir, Pas Foto 4x6, serta Surat Pernyataan kesediaan.',
+      'Melengkapi KTP, KK, Ijazah Terakhir, Pas Foto 4x6, serta Surat Pernyataan kesediaan.',
   },
   {
     step: '03',
     title: 'Verifikasi Kelengkapan Berkas Administrasi',
     period: 'Tahap Verifikasi',
     description:
-      'Seksi Verifikasi Berkas (Kasi Pemerintahan) memeriksa kelengkapan 9 berkas wajib dari masing-masing panitia wilayah RW.',
+      'Seksi Verifikasi Berkas (Kasi Pemerintahan : hadilatif) memeriksa kelengkapan 9 berkas wajib dari masing-masing panitia wilayah RW.',
   },
   {
     step: '04',
-    title: 'Penetapan Calon Ketua RW',
+    title: 'Penetapan Mekanisme Pemilihan RW',
     period: 'Tahap Penetapan',
     description:
-      'Pengumuman resmi calon yang lolos verifikasi administrasi serta penetapan mekanisme Demokrasi (voting) atau Aklamasi (musyawarah).',
+      'Penetapan hasil verifikasi administrasi serta mekanisme Demokrasi (voting) atau Aklamasi (musyawarah).',
   },
   {
     step: '05',
@@ -127,7 +127,7 @@ export const ELECTION_TIMELINE = [
     title: 'Pengesahan & Pelantikan Ketua RW Terpilih',
     period: 'Tahap Akhir',
     description:
-      'Penerbitan Surat Keputusan Kepala Desa Karanggan dan pelantikan resmi Ketua RW terpilih periode 2026–2031.',
+      'Penerbitan Surat Keputusan Kepala Desa Karanggan dan pelantikan resmi Ketua RW terpilih periode 2027–2030.',
   },
 ];
 
@@ -140,7 +140,7 @@ export const PANDUAN_PERSYARATAN = [
   {
     no: '02',
     title: 'Fotokopi Ijazah Terakhir',
-    detail: 'Salinan ijazah pendidikan terakhir yang jelas dan terbaca sebagai syarat administrasi pencalonan.',
+    detail: 'Salinan ijazah pendidikan terakhir yang jelas dan terbaca sebagai syarat administrasi.',
   },
   {
     no: '03',

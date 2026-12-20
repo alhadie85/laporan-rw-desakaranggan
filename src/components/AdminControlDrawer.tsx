@@ -3,23 +3,20 @@ import {
   CheckCircle2,
   Database,
   FileText,
-  ImagePlus,
   LogOut,
-  RotateCcw,
   Save,
   Shield,
   Users,
   X,
 } from 'lucide-react';
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { DEFAULT_KADES_PHOTO_URL, DUSUN_GROUPS } from '../lib/defaultData';
+import { useEffect, useState, type FormEvent } from 'react';
+import { DUSUN_GROUPS } from '../lib/defaultData';
 import {
   addSecondaryAdmin,
   fetchAdminsList,
   initializeVillageDatabase,
 } from '../lib/electionService';
 import { auth } from '../lib/firebase';
-import { compressImageFileToDataUrl } from '../lib/validation';
 import type {
   AdminUserRecord,
   RwCombinedRecord,
@@ -65,7 +62,6 @@ export function AdminControlDrawer({
   const [settingsForm, setSettingsForm] = useState<SiteSettings>(settings);
   const [savingSettings, setSavingSettings] = useState(false);
   const [markingAll, setMarkingAll] = useState(false);
-  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [initializingDb, setInitializingDb] = useState(false);
 
   const [adminsList, setAdminsList] = useState<AdminUserRecord[]>([]);
@@ -99,29 +95,6 @@ export function AdminControlDrawer({
 
   const unpersistedCount = rwRecords.filter((r) => !r.isPersisted).length;
 
-  async function handlePhotoUpload(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setFeedback(null);
-    setUploadingPhoto(true);
-    try {
-      const compressedDataUrl = await compressImageFileToDataUrl(file);
-      setSettingsForm((prev) => ({ ...prev, kadesPhotoUrl: compressedDataUrl }));
-      setFeedback({
-        type: 'success',
-        text: 'Foto baru berhasil dimuat. Tekan "Simpan Konten & Foto" untuk menerbitkan.',
-      });
-    } catch (error) {
-      setFeedback({
-        type: 'error',
-        text: error instanceof Error ? error.message : 'Gagal memproses file foto.',
-      });
-    } finally {
-      setUploadingPhoto(false);
-      e.target.value = '';
-    }
-  }
-
   async function handleSaveSettingsSubmit(e: FormEvent) {
     e.preventDefault();
     setFeedback(null);
@@ -131,8 +104,8 @@ export function AdminControlDrawer({
       setFeedback({
         type: 'success',
         text: isGoogleAdmin
-          ? 'Konten penting, teks berjalan, dan foto Kepala Desa berhasil disimpan ke Firestore.'
-          : 'Konten penting, teks berjalan, dan foto Kepala Desa berhasil disimpan.',
+          ? 'Konten penting dan teks berjalan berhasil disimpan ke Firestore.'
+          : 'Konten penting dan teks berjalan berhasil disimpan.',
       });
     } catch (error) {
       setFeedback({
@@ -239,7 +212,7 @@ export function AdminControlDrawer({
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>Teks, Ticker &amp; Foto Kades</span>
+            <span>Teks &amp; Ticker</span>
           </button>
 
           <button
@@ -316,45 +289,10 @@ export function AdminControlDrawer({
             <form onSubmit={handleSaveSettingsSubmit} className="space-y-6">
               <div className="bg-white border border-stone-200 rounded-lg p-5 space-y-4">
                 <h3 className="font-serif text-lg font-semibold text-stone-900 border-b border-stone-100 pb-2">
-                  Foto &amp; Identitas Kepala Desa Karanggan
+                  Identitas &amp; Sambutan Kepala Desa Karanggan
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
-                  <div className="sm:col-span-4 space-y-2">
-                    <div className="aspect-[3/4] bg-stone-100 border border-stone-200 rounded-md overflow-hidden">
-                      <img
-                        src={settingsForm.kadesPhotoUrl || DEFAULT_KADES_PHOTO_URL}
-                        alt={`Pratinjau ${settingsForm.kadesName}`}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-center"
-                      />
-                    </div>
-                    <label className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium bg-[#1E3A8A] text-white rounded-md hover:bg-[#172E6E] cursor-pointer">
-                      <ImagePlus className="w-3.5 h-3.5" />
-                      <span>{uploadingPhoto ? 'Memproses...' : 'Unggah Foto Baru'}</span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        onChange={handlePhotoUpload}
-                        className="sr-only"
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSettingsForm((prev) => ({
-                          ...prev,
-                          kadesPhotoUrl: DEFAULT_KADES_PHOTO_URL,
-                        }))
-                      }
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white text-stone-700 border border-stone-300 rounded-md hover:bg-stone-50 cursor-pointer"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      <span>Reset Foto Bawaan</span>
-                    </button>
-                  </div>
-
-                  <div className="sm:col-span-8 space-y-3">
-                    <div>
+                <div className="space-y-3">
+                  <div>
                       <label className="block text-xs font-medium text-stone-700 mb-1">
                         Nama Kepala Desa
                       </label>
@@ -398,7 +336,6 @@ export function AdminControlDrawer({
                         }
                         className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
                       />
-                    </div>
                   </div>
                 </div>
               </div>
@@ -454,44 +391,6 @@ export function AdminControlDrawer({
                     className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
                   />
                 </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1">
-                    Judul Pengumuman Penting
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={160}
-                    value={settingsForm.importantNoticeTitle}
-                    onChange={(e) =>
-                      setSettingsForm((prev) => ({
-                        ...prev,
-                        importantNoticeTitle: e.target.value,
-                      }))
-                    }
-                    className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-stone-700 mb-1">
-                    Isi Pengumuman Penting
-                  </label>
-                  <textarea
-                    rows={3}
-                    required
-                    maxLength={2000}
-                    value={settingsForm.importantNoticeBody}
-                    onChange={(e) =>
-                      setSettingsForm((prev) => ({
-                        ...prev,
-                        importantNoticeBody: e.target.value,
-                      }))
-                    }
-                    className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                  />
-                </div>
               </div>
 
               <div className="flex justify-end">
@@ -501,7 +400,7 @@ export function AdminControlDrawer({
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#1E3A8A] text-white rounded-md hover:bg-[#172E6E] disabled:opacity-60 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
-                  <span>{savingSettings ? 'Menyimpan...' : 'Simpan Konten & Foto'}</span>
+                  <span>{savingSettings ? 'Menyimpan...' : 'Simpan Konten'}</span>
                 </button>
               </div>
             </form>
@@ -515,7 +414,7 @@ export function AdminControlDrawer({
                     Pilih Wilayah RW untuk Edit / Update Berkas
                   </h3>
                   <p className="text-xs text-stone-600">
-                    Klik nomor RW untuk membuka form update Ketua RW terpilih, RT terpilih, no. HP
+                    Klik nomor RW untuk membuka form update Ketua RW terpilih, no. HP
                     panitia RW, tanggal pemilihan, dan checklist 9 berkas wajib.
                   </p>
                 </div>

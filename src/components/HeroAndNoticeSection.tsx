@@ -1,6 +1,4 @@
-import { FileEdit, ImageIcon, UserCheck } from 'lucide-react';
-import { useState } from 'react';
-import { DEFAULT_KADES_PHOTO_URL } from '../lib/defaultData';
+import { FileEdit } from 'lucide-react';
 import { normalizeBerkasStatus } from '../lib/validation';
 import type { RwCombinedRecord, SiteSettings } from '../types/election';
 
@@ -17,7 +15,6 @@ export function HeroAndNoticeSection({
   isAdmin,
   onEditNoticeClick,
 }: HeroAndNoticeSectionProps) {
-  const [kadesError, setKadesError] = useState(false);
 
   const totalRw = rwRecords.length;
   const lengkapCount = rwRecords.filter(
@@ -32,9 +29,9 @@ export function HeroAndNoticeSection({
   return (
     <section id="beranda" className="pt-8 sm:pt-12 pb-12 border-b border-stone-200 bg-[#FBF9F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Hero Split: Official Title + Kades Sambutan & Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          <div className="lg:col-span-8 flex flex-col justify-between gap-6">
+        {/* Hero: Official Title + Sambutan Kepala Desa + Foto Kantor Desa */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
             <div className="space-y-4">
               <p className="text-xs font-mono tracking-wider text-stone-600">
                 Pemerintah Desa Karanggan · Kecamatan Gunung Putri, Kabupaten Bogor
@@ -64,8 +61,8 @@ export function HeroAndNoticeSection({
                     onClick={onEditNoticeClick}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FBF9F5] text-stone-800 border border-stone-300 rounded-md hover:bg-stone-100 transition-colors cursor-pointer no-print"
                   >
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    <span>Ubah Foto &amp; Teks</span>
+                    <FileEdit className="w-3.5 h-3.5" />
+                    <span>Ubah Teks</span>
                   </button>
                 )}
               </div>
@@ -79,7 +76,7 @@ export function HeroAndNoticeSection({
                 href="#data-rw"
                 className="px-5 py-2.5 text-sm font-medium bg-[#1E3A8A] text-white rounded-md hover:bg-[#172E6E] transition-colors whitespace-nowrap shrink-0"
               >
-                Lihat Data RW &amp; Kandidat
+                Lihat Data RW
               </a>
               <a
                 href="#panduan"
@@ -90,36 +87,24 @@ export function HeroAndNoticeSection({
             </div>
           </div>
 
-          {/* Kades Portrait Card */}
-          <div className="lg:col-span-4">
-            <figure className="h-full flex flex-col bg-white border border-stone-200 rounded-lg overflow-hidden">
-              {!kadesError ? (
-                <img
-                  key={settings.kadesPhotoUrl || DEFAULT_KADES_PHOTO_URL}
-                  src={settings.kadesPhotoUrl || DEFAULT_KADES_PHOTO_URL}
-                  alt={`Foto resmi ${settings.kadesName}, ${settings.kadesTitle}`}
-                  referrerPolicy="no-referrer"
-                  onError={() => setKadesError(true)}
-                  className="w-full aspect-[3/4] lg:h-full min-h-[300px] object-cover object-center"
-                />
-              ) : (
-                <div className="w-full aspect-[3/4] lg:h-full min-h-[300px] bg-gradient-to-br from-stone-200 to-stone-100 flex flex-col items-center justify-center p-6 text-center gap-3">
-                  <UserCheck className="w-10 h-10 text-stone-500" />
-                  <p className="font-serif text-lg font-medium text-stone-800">
-                    {settings.kadesName}
-                  </p>
-                  <p className="text-xs text-stone-500">{settings.kadesTitle}</p>
-                </div>
-              )}
+          <div className="lg:col-span-5">
+            <figure className="flex flex-col bg-white border border-stone-200 rounded-lg overflow-hidden">
+              <img
+                src="/assets/aistudio/kantor_desa_karanggan_13a4de1a.jpg"
+                alt="Kantor Pemerintah Desa Karanggan, Kecamatan Gunung Putri, Kabupaten Bogor"
+                className="w-full aspect-[4/3] object-cover object-center"
+              />
               <figcaption className="px-4 py-3 bg-[#FBF9F5] border-t border-stone-200 flex items-center justify-between gap-2">
                 <div>
                   <p className="font-serif text-sm font-semibold text-stone-900">
-                    {settings.kadesName}
+                    Kantor Desa Karanggan
                   </p>
-                  <p className="text-xs text-stone-500">{settings.kadesTitle}</p>
+                  <p className="text-xs text-stone-500">
+                    Kec. Gunung Putri, Kab. Bogor
+                  </p>
                 </div>
                 <span className="text-[11px] font-mono text-stone-500 whitespace-nowrap">
-                  2026–2031
+                  2027–2030
                 </span>
               </figcaption>
             </figure>
@@ -178,29 +163,6 @@ export function HeroAndNoticeSection({
               </p>
             </div>
           </div>
-        </div>
-
-        {/* Pengumuman Penting */}
-        <div className="bg-[#F3EFE7] border border-stone-200 rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="space-y-1.5 max-w-4xl">
-            <p className="text-xs font-mono text-[#92400E]">Pengumuman Penting Desa</p>
-            <h2 className="font-serif text-lg sm:text-xl font-semibold text-stone-900">
-              {settings.importantNoticeTitle}
-            </h2>
-            <p className="text-sm text-stone-700 leading-relaxed whitespace-pre-line">
-              {settings.importantNoticeBody}
-            </p>
-          </div>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={onEditNoticeClick}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-white text-stone-800 border border-stone-300 rounded-md hover:bg-stone-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer no-print"
-            >
-              <FileEdit className="w-3.5 h-3.5" />
-              <span>Edit Pengumuman</span>
-            </button>
-          )}
         </div>
       </div>
     </section>

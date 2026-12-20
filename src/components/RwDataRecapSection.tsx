@@ -102,7 +102,6 @@ export function RwDataRecapSection({
       rw.rwNumber.includes(normalizedQuery) ||
       rw.dusun.toLowerCase().includes(normalizedQuery) ||
       rw.electedName.toLowerCase().includes(normalizedQuery) ||
-      (rw.electedRtName || '').toLowerCase().includes(normalizedQuery) ||
       rw.committeeChair.toLowerCase().includes(normalizedQuery);
     return matchDusun && matchStatus && matchQuery;
   });
@@ -113,16 +112,14 @@ export function RwDataRecapSection({
         {/* Heading */}
         <div className="space-y-2 max-w-3xl">
           <p className="text-xs font-mono tracking-wider text-stone-500">
-            Data RW, Kandidat &amp; Rekapitulasi 9 Berkas Wajib
+            Rekapitulasi 9 Berkas Wajib
           </p>
           <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-stone-900">
-            Data RW, Calon &amp; Rekapitulasi Kelengkapan Berkas
+            Data RW &amp; Rekapitulasi Kelengkapan Berkas
           </h2>
           <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
-            Pantau status verifikasi 9 berkas wajib di seluruh 13 RW Desa Karanggan (Kadus 1:
-            RW 001–005, Kadus 2: RW 006–008, Kadus 3: RW 009–013). Admin dapat memperbarui
-            data Ketua RW terpilih, RT terpilih, nomor HP panitia, tanggal pemilihan, dan
-            checklist berkas setelah login.
+            Pantau status verifikasi 9 berkas wajib di 13 RW Desa Karanggan (Kadus 1: RW 001–005,
+            Kadus 2: RW 006–008, Kadus 3: RW 009–013). Verifikasi oleh Kasi Pemerintahan : hadilatif.
           </p>
         </div>
 
@@ -134,8 +131,8 @@ export function RwDataRecapSection({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nomor RW, nama Ketua RW, atau nama RT terpilih..."
-              aria-label="Cari nomor RW, nama Ketua RW, atau nama RT terpilih"
+              placeholder="Cari nomor RW atau nama Ketua RW..."
+              aria-label="Cari nomor RW atau nama Ketua RW"
               className="w-full pl-9 pr-3 py-2 text-sm bg-[#FBF9F5] border border-stone-300 rounded-md text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A]"
             />
           </div>
@@ -182,7 +179,7 @@ export function RwDataRecapSection({
               <thead>
                 <tr className="border-b border-stone-200 bg-[#FBF9F5] text-xs font-semibold text-stone-600">
                   <th className="py-3.5 px-4 whitespace-nowrap">Nomor RW &amp; Kedusunan</th>
-                  <th className="py-3.5 px-4 whitespace-nowrap">Ketua RW &amp; RT Terpilih</th>
+                  <th className="py-3.5 px-4 whitespace-nowrap">Ketua RW Terpilih</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Metode / Tgl. Pemilihan</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Skor Berkas</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Status Verifikasi</th>
@@ -220,16 +217,6 @@ export function RwDataRecapSection({
                                 <span className="text-stone-400 font-normal">
                                   Ketua RW belum ditetapkan
                                 </span>
-                              )}
-                            </p>
-                            <p className="text-xs text-stone-600 mt-0.5">
-                              RT Terpilih:{' '}
-                              {rw.electedRtName ? (
-                                <span className="font-medium text-stone-800">
-                                  {rw.electedRtName}
-                                </span>
-                              ) : (
-                                <span className="text-stone-400">Belum diinput</span>
                               )}
                             </p>
                           </td>
@@ -388,12 +375,6 @@ export function RwDataRecapSection({
                       <dt className="text-stone-500">Ketua RW Terpilih</dt>
                       <dd className="font-medium text-stone-900 text-right">
                         {rw.electedName || 'Belum ditetapkan'}
-                      </dd>
-                    </div>
-                    <div className="flex justify-between gap-3">
-                      <dt className="text-stone-500">RT Terpilih</dt>
-                      <dd className="font-medium text-stone-800 text-right">
-                        {rw.electedRtName || 'Belum diinput'}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-3">
